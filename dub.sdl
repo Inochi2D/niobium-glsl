@@ -1,0 +1,40 @@
+name "niobium-glsl"
+description "GLSL compiler driver for niobium."
+
+dependency "niobium" path="../niobium"
+dependency "numem" path="../numem"
+dependency "nurt" path="../nurt"
+dependency "nulib:threading" version="*"
+
+subConfiguration "niobium" "include"
+
+targetName "niobium_glsl"
+targetType "dynamicLibrary"
+
+importPaths "src/"
+sourcePaths "src/"
+
+targetPath "out/"
+
+lflags "-Lextern/lib64/"
+
+libs \
+	"SPIRV" "OSDependent" "glslang" "MachineIndependent" \
+	"GenericCodeGen" "glslang-default-resource-limits" \
+	"c++" "c++abi"
+
+plugin cmake_build="build-aux/cmake_build.d"
+plugin setup_deps="build-aux/setup_deps.d"
+
+preGeneratePlugin "setup_deps" "$PACKAGE_DIR/glslang"
+
+postGeneratePlugin \
+	"cmake_build" "$PACKAGE_DIR/glslang" "$PACKAGE_DIR/extern/" \
+   	"-DCMAKE_C_COMPILER=clang" \
+   	"-DCMAKE_CXX_COMPILER=clang++" \
+   	"-DCMAKE_BUILD_WITH_INSTALL_RPATH=ON" \
+   	"-DENABLE_GLSLANG_BINARIES=OFF" \
+   	"-DENABLE_HLSL=OFF" \
+   	"-DGLSLANG_TESTS=OFF" \
+   	"-DPROJECT_IS_TOP_LEVEL=ON" \
+   	"-DGLSLANG_ENABLE_INSTALL=ON"
