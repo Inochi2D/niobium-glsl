@@ -11,6 +11,7 @@
 */
 module glsl.driver;
 import glsl.compiler;
+import glsl.glslang;
 import niobium.driver;
 import niobium.compiler;
 import niobium.device;
@@ -47,6 +48,7 @@ public:
     NioCompilerFactory[] getCompilers() nothrow pure => compilers_[];
 
     this() {
+        glslang_initialize_process();
         this.compilers_ ~= nogc_new!NioGLSLCompilerFactory();
     }
 }

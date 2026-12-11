@@ -9,19 +9,24 @@ dependency "nulib:threading" version="*"
 subConfiguration "niobium" "include"
 
 targetName "niobium_glsl"
+targetPath "out/"
 targetType "dynamicLibrary"
 
 importPaths "src/"
 sourcePaths "src/"
 
-targetPath "out/"
+# Don't link to GNU C++.
+dflags "--gcc=clang" "--link-no-cpp" platform="ldc"
+dflags "--gcc=clang" "--link-no-cpp" platform="nmc"
 
 lflags "-Lextern/lib64/"
 
 libs \
-	"SPIRV" "OSDependent" "glslang" "MachineIndependent" \
+	"SPIRV-Tools-opt" "SPIRV-Tools-link" "SPIRV-Tools-diff" "SPIRV-Tools-reduce" \
+	"SPIRV-Tools" "SPIRV" \
+	"OSDependent" "MachineIndependent" \
 	"GenericCodeGen" "glslang-default-resource-limits" \
-	"c++" "c++abi"
+	"glslang"
 
 plugin cmake_build="build-aux/cmake_build.d"
 plugin setup_deps="build-aux/setup_deps.d"
@@ -32,6 +37,7 @@ postGeneratePlugin \
 	"cmake_build" "$PACKAGE_DIR/glslang" "$PACKAGE_DIR/extern/" \
    	"-DCMAKE_C_COMPILER=clang" \
    	"-DCMAKE_CXX_COMPILER=clang++" \
+	"-DCMAKE_CXX_FLAGS=\"-stdlib=libc++\"" \
    	"-DCMAKE_BUILD_WITH_INSTALL_RPATH=ON" \
    	"-DENABLE_GLSLANG_BINARIES=OFF" \
    	"-DENABLE_HLSL=OFF" \

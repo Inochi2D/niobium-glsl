@@ -4,3 +4,4 @@ __module glsl.glslang;
 #endif
 
 #include "glslang_c_interface.h"
+#include "resource_limits_c.h"

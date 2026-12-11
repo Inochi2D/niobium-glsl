@@ -247,7 +247,12 @@ public:
             target_language: GLSLANG_TARGET_SPV,
             target_language_version: GLSLANG_TARGET_SPV_1_4,
             code: source_.ptr,
-            default_profile: GLSLANG_CORE_PROFILE,
+            default_version: 100,
+            default_profile: GLSLANG_NO_PROFILE,
+            force_default_version_and_profile: false,
+            forward_compatible: false,
+            messages: GLSLANG_MSG_DEFAULT_BIT,
+            resource: glslang_default_resource()
         );
         this.handle_ = glslang_shader_create(&input_);
     }
