@@ -443,6 +443,7 @@ public:
 
             // Add new entry.
             NioCompiledFunctionEntry entry;
+            entry.entrypoint[0..$] = 0; // Null terminate.
             entry.entrypoint[0..nu_min(shader.entrypoint.length, 64)] = 
                 shader.entrypoint[0..nu_min(shader.entrypoint.length, 64)];
             entry.stage = cast(ubyte)shader.stage;
